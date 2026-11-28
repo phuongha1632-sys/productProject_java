@@ -6,8 +6,8 @@ public class DigitalProduct extends Product {
         super();
     }
 
-    public DigitalProduct(String id, String name, String category, double price,
-                          boolean isAvailable, double fileSizeMB, String downloadUrl) {
+    public DigitalProduct(String id, String name, String category, double price, boolean isAvailable,
+                          double fileSizeMB, String downloadUrl) {
         super(id, name, category, price, isAvailable);
         this.fileSizeMB = fileSizeMB;
         this.downloadUrl = downloadUrl;
@@ -27,5 +27,12 @@ public class DigitalProduct extends Product {
 
     public void setDownloadUrl(String downloadUrl) {
         this.downloadUrl = downloadUrl;
+    }
+
+    @Override
+    public String displayInfo() {
+        return super.displayInfo()
+                + ", FileSizeMB: " + fileSizeMB
+                + ", DownloadUrl: " + downloadUrl;
     }
 }

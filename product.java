@@ -48,11 +48,26 @@ public class Product {
         this.price = price;
     }
 
-    public boolean isAvailable() {
+    public boolean getIsAvailable() {
         return isAvailable;
     }
 
-    public void setAvailable(boolean isAvailable) {
+    public void setIsAvailable(boolean isAvailable) {
         this.isAvailable = isAvailable;
+    }
+
+    public double applyDiscount(double percent) {
+        if (percent < 0 || percent > 100) {
+            return price;
+        }
+        return price * (1 - percent / 100.0);
+    }
+
+    public String displayInfo() {
+        return "ID: " + id
+                + ", Name: " + name
+                + ", Category: " + category
+                + ", Price: " + price
+                + ", Available: " + isAvailable;
     }
 }

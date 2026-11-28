@@ -1,5 +1,6 @@
 public class PhysicalProduct extends Product {
     private String dimensions;
+    private String size;
     private String color;
     private double weightKg;
     private int stockQuantity;
@@ -9,14 +10,14 @@ public class PhysicalProduct extends Product {
         super();
     }
 
-    public PhysicalProduct(String id, String name, String category, double price,
-                           boolean isAvailable, String dimensions, String color,
-                           double weightKg, int stockQuantity, double shippingFee) {
+    public PhysicalProduct(String id, String name, String category, String dimensions, String color,
+                           double price, int stockQuantity, boolean isAvailable,
+                           double weightKg, double shippingFee) {
         super(id, name, category, price, isAvailable);
         this.dimensions = dimensions;
-        this.color = color;
-        this.weightKg = weightKg;
+        this.color = color; 
         this.stockQuantity = stockQuantity;
+        this.weightKg = weightKg;
         this.shippingFee = shippingFee;
     }
 
@@ -26,6 +27,14 @@ public class PhysicalProduct extends Product {
 
     public void setDimensions(String dimensions) {
         this.dimensions = dimensions;
+    }
+
+    public String getSize() {
+        return size;
+    }
+
+    public void setSize(String size) {
+        this.size = size;
     }
 
     public String getColor() {
@@ -58,5 +67,20 @@ public class PhysicalProduct extends Product {
 
     public void setShippingFee(double shippingFee) {
         this.shippingFee = shippingFee;
+    }
+
+    public double calculateTotalPrice() {
+        return getPrice() + shippingFee;
+    }
+
+    @Override
+    public String displayInfo() {
+        return super.displayInfo()
+                + ", Dimensions: " + dimensions
+                + ", Size: " + size
+                + ", Color: " + color
+                + ", WeightKg: " + weightKg
+                + ", StockQuantity: " + stockQuantity
+                + ", ShippingFee: " + shippingFee;
     }
 }
