@@ -1,4 +1,4 @@
-public class Product {
+public abstract class Product implements IAction {
     private String id;
     private String name;
     private String category;
@@ -12,7 +12,7 @@ public class Product {
         this.id = id;
         this.name = name;
         this.category = category;
-        this.price = price;
+        setPrice(price);  //tránh bị lỗi khi khởi tạo trực tiếp
         this.isAvailable = isAvailable;
     }
 
@@ -45,6 +45,9 @@ public class Product {
     }
 
     public void setPrice(double price) {
+        if(price <0){
+            throw new IllegalArgumentException("giá không được âm" + price);
+        }
         this.price = price;
     }
 
@@ -56,13 +59,14 @@ public class Product {
         this.isAvailable = isAvailable;
     }
 
+    @Override
     public double applyDiscount(double percent) {
         if (percent < 0 || percent > 100) {
-            return price;
-        }
+            throw new IllegalArgumentException("Phan tram giam gia phai nam trong khoang 0..100: " + percent);        }
         return price * (1 - percent / 100.0);
     }
 
+    @Override
     public String displayInfo() {
         return "ID: " + id
                 + ", Name: " + name
@@ -70,4 +74,8 @@ public class Product {
                 + ", Price: " + price
                 + ", Available: " + isAvailable;
     }
+    
+    @Override 
+    public abstract double calculateTotalPrice() throws IllegalStateException;
 }
+

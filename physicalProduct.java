@@ -12,13 +12,14 @@ public class PhysicalProduct extends Product {
 
     public PhysicalProduct(String id, String name, String category, String dimensions, String color,
                            double price, int stockQuantity, boolean isAvailable,
-                           double weightKg, double shippingFee) {
+                           double weightKg, double shippingFee) 
+    {
         super(id, name, category, price, isAvailable);
         this.dimensions = dimensions;
         this.color = color; 
-        this.stockQuantity = stockQuantity;
+        setStockQuantity(stockQuantity);
         this.weightKg = weightKg;
-        this.shippingFee = shippingFee;
+        setShippingFee(shippingFee);    
     }
 
     public String getDimensions() {
@@ -58,6 +59,9 @@ public class PhysicalProduct extends Product {
     }
 
     public void setStockQuantity(int stockQuantity) {
+        if(stockQuantity <0){
+            throw new IllegalArgumentException("số lượng tồn kho không được âm" + stockQuantity);
+        }
         this.stockQuantity = stockQuantity;
     }
 
@@ -66,11 +70,10 @@ public class PhysicalProduct extends Product {
     }
 
     public void setShippingFee(double shippingFee) {
+         if(shippingFee <0){
+            throw new IllegalArgumentException("phí giao hàng không được âm" + shippingFee);
+        }
         this.shippingFee = shippingFee;
-    }
-
-    public double calculateTotalPrice() {
-        return getPrice() + shippingFee;
     }
 
     @Override
@@ -82,5 +85,13 @@ public class PhysicalProduct extends Product {
                 + ", WeightKg: " + weightKg
                 + ", StockQuantity: " + stockQuantity
                 + ", ShippingFee: " + shippingFee;
+    }
+    @Override 
+    public double calculateTotalPrice(){
+        if(!getIsAvailable())
+            throw new IllegalStateException("Sản phẩm không khả dụng");        
+        if(stockQuantity <=0)
+            throw new IllegalStateException("Đã hết hàng trong kho");        
+        return getPrice() + getShippingFee();
     }
 }

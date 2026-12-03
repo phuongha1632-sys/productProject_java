@@ -9,7 +9,7 @@ public class DigitalProduct extends Product {
     public DigitalProduct(String id, String name, String category, double price, boolean isAvailable,
                           double fileSizeMB, String downloadUrl) {
         super(id, name, category, price, isAvailable);
-        this.fileSizeMB = fileSizeMB;
+        setFileSizeMB(fileSizeMB);
         this.downloadUrl = downloadUrl;
     }
 
@@ -18,6 +18,9 @@ public class DigitalProduct extends Product {
     }
 
     public void setFileSizeMB(double fileSizeMB) {
+        if(fileSizeMB <0){
+            throw new IllegalArgumentException("Dung lượng không được âm" + fileSizeMB);
+        }
         this.fileSizeMB = fileSizeMB;
     }
 
@@ -34,5 +37,14 @@ public class DigitalProduct extends Product {
         return super.displayInfo()
                 + ", FileSizeMB: " + fileSizeMB
                 + ", DownloadUrl: " + downloadUrl;
+    }
+
+    @Override 
+    public double calculateTotalPrice(){
+    if(!getIsAvailable())
+            throw new IllegalStateException("Sản phẩm không khả dụng");        
+    if(fileSizeMB <0)
+        throw new IllegalStateException("Dung lượng sản phẩm không hợp lệ" + fileSizeMB);
+        return getPrice();
     }
 }
