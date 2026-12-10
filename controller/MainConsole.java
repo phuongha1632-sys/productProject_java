@@ -1,4 +1,5 @@
 package controller;
+
 import models.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -138,13 +139,16 @@ public class MainConsole {
         double shippingFee = readDouble("Phi van chuyen: ");
         PhysicalProduct p = new PhysicalProduct(id, name, category, dimensions, color, price, stockQuantity, isAvailable,
                 weight, shippingFee);
-        p.setStockQuantity(stockQuantity); // dong bo isAvailable voi ton kho
+        p.setStockQuantity(stockQuantity);
         return p;
     }
 
     // ----- Ham ho tro nhap lieu -----
     private String readString(String prompt) {
         System.out.print(prompt);
+        if (!sc.hasNextLine()) {
+            return "";
+        }
         return sc.nextLine().trim();
     }
 

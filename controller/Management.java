@@ -1,4 +1,5 @@
 package controller;
+
 import models.*;
 import java.io.*;
 import java.util.ArrayList;
@@ -12,7 +13,7 @@ public class Management implements IManagement<Product> {
     }
 
     public Management(List<Product> products) {
-        this.products = new ArrayList<>(products);
+        this.products = (products != null) ? new ArrayList<>(products) : new ArrayList<>();
     }
 
     public List<Product> getProducts() {
@@ -21,7 +22,7 @@ public class Management implements IManagement<Product> {
 
     @Override
     public void createNewList(List<Product> newItems) {
-        this.products = new ArrayList<>(newItems);
+        this.products = (newItems != null) ? new ArrayList<>(newItems) : new ArrayList<>();
     }
 
     @Override
@@ -94,9 +95,9 @@ public class Management implements IManagement<Product> {
     }
 
     /*
-     * Dinh dang moi dong, cac truong cach nhau boi dau '|':
+     * Dinh dang moi dong:
      * DIGITAL|id|name|category|price|isAvailable|fileSizeMB|downloadUrl
-     * PHYSICAL|id|name|category|price|isAvailable|dimensions|color|weightKg|stockQuantity|shippingFee
+     * PHYSICAL|id|name|category|dimensions|color|price|stockQuantity|isAvailable|weightKg|shippingFee
      */
     @Override
     public void saveToTextFile(String filePath) {
@@ -104,15 +105,29 @@ public class Management implements IManagement<Product> {
             for (Product p : products) {
                 if (p instanceof DigitalProduct) {
                     DigitalProduct d = (DigitalProduct) p;
-                    pw.println(String.join("|", "DIGITAL", d.getId(), d.getName(), d.getCategory(),
-                            String.valueOf(d.getPrice()), String.valueOf(d.getIsAvailable()),
-                            String.valueOf(d.getFileSizeMB()), d.getDownloadUrl()));
+                    pw.println(String.join("|",
+                            "DIGITAL",
+                            d.getId(),
+                            d.getName(),
+                            d.getCategory(),
+                            String.valueOf(d.getPrice()),
+                            String.valueOf(d.getIsAvailable()),
+                            String.valueOf(d.getFileSizeMB()),
+                            d.getDownloadUrl()));
                 } else if (p instanceof PhysicalProduct) {
                     PhysicalProduct ph = (PhysicalProduct) p;
-                    pw.println(String.join("|", "PHYSICAL", ph.getId(), ph.getName(), ph.getCategory(),
-                            String.valueOf(ph.getPrice()), String.valueOf(ph.getIsAvailable()),
-                            ph.getDimensions(), ph.getColor(), String.valueOf(ph.getWeightKg()),
-                            String.valueOf(ph.getStockQuantity()), String.valueOf(ph.getShippingFee())));
+                    pw.println(String.join("|",
+                            "PHYSICAL",
+                            ph.getId(),
+                            ph.getName(),
+                            ph.getCategory(),
+                            ph.getDimensions(),
+                            ph.getColor(),
+                            String.valueOf(ph.getPrice()),
+                            String.valueOf(ph.getStockQuantity()),
+                            String.valueOf(ph.getIsAvailable()),
+                            String.valueOf(ph.getWeightKg()),
+                            String.valueOf(ph.getShippingFee())));
                 }
             }
             System.out.println("Da luu file van ban: " + filePath);
@@ -128,15 +143,23 @@ public class Management implements IManagement<Product> {
             String line;
             while ((line = br.readLine()) != null) {
                 if (line.trim().isEmpty()) continue;
-                String[] f = line.split("\\|");
+                String[] f = line.split("\\|", -1);
                 try {
                     if (f[0].equals("DIGITAL") && f.length == 8) {
-                        result.add(new DigitalProduct(f[1], f[2], f[3], Double.parseDouble(f[4]),
-                                Boolean.parseBoolean(f[5]), Double.parseDouble(f[6]), f[7]));
+                        result.add(new DigitalProduct(
+                                f[1], f[2], f[3],
+                                Double.parseDouble(f[4]),
+                                Boolean.parseBoolean(f[5]),
+                                Double.parseDouble(f[6]),
+                                f[7]));
                     } else if (f[0].equals("PHYSICAL") && f.length == 11) {
-                        result.add(new PhysicalProduct(f[1], f[2], f[3], f[4], f[5],
-                                Double.parseDouble(f[6]), Integer.parseInt(f[7]), Boolean.parseBoolean(f[8]), Double.parseDouble(f[9]), Double.parseDouble(f[10])));
-                                
+                        result.add(new PhysicalProduct(
+                                f[1], f[2], f[3], f[4], f[5],
+                                Double.parseDouble(f[6]),
+                                Integer.parseInt(f[7]),
+                                Boolean.parseBoolean(f[8]),
+                                Double.parseDouble(f[9]),
+                                Double.parseDouble(f[10])));
                     } else {
                         System.out.println("Bo qua dong khong hop le: " + line);
                     }
