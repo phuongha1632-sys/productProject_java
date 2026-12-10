@@ -94,11 +94,7 @@ public class Management implements IManagement<Product> {
         }
     }
 
-    /*
-     * Dinh dang moi dong:
-     * DIGITAL|id|name|category|price|isAvailable|fileSizeMB|downloadUrl
-     * PHYSICAL|id|name|category|dimensions|color|price|stockQuantity|isAvailable|weightKg|shippingFee
-     */
+   
     @Override
     public void saveToTextFile(String filePath) {
         try (PrintWriter pw = new PrintWriter(new FileWriter(filePath))) {

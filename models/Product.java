@@ -1,5 +1,10 @@
 package models;
-public abstract class Product implements IAction {
+
+import java.io.Serializable;
+
+public abstract class Product implements IAction, Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String id;
     private String name;
     private String category;
@@ -13,7 +18,7 @@ public abstract class Product implements IAction {
         this.id = id;
         this.name = name;
         this.category = category;
-        setPrice(price);  //tránh bị lỗi khi khởi tạo trực tiếp
+        setPrice(price); // tránh bị lỗi khi khởi tạo trực tiếp
         this.isAvailable = isAvailable;
     }
 
@@ -46,7 +51,7 @@ public abstract class Product implements IAction {
     }
 
     public void setPrice(double price) {
-        if(price <0){
+        if (price < 0) {
             throw new IllegalArgumentException("giá không được âm" + price);
         }
         this.price = price;
@@ -63,7 +68,8 @@ public abstract class Product implements IAction {
     @Override
     public double applyDiscount(double percent) {
         if (percent < 0 || percent > 100) {
-            throw new IllegalArgumentException("Phan tram giam gia phai nam trong khoang 0..100: " + percent);        }
+            throw new IllegalArgumentException("Phan tram giam gia phai nam trong khoang 0..100: " + percent);
+        }
         return price * (1 - percent / 100.0);
     }
 
@@ -75,8 +81,7 @@ public abstract class Product implements IAction {
                 + ", Price: " + price
                 + ", Available: " + isAvailable;
     }
-    
-    @Override 
+
+    @Override
     public abstract double calculateTotalPrice() throws IllegalStateException;
 }
-
