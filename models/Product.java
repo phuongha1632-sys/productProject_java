@@ -1,3 +1,4 @@
+package models;
 public abstract class Product implements IAction {
     private String id;
     private String name;
@@ -16,7 +17,7 @@ public abstract class Product implements IAction {
         this.isAvailable = isAvailable;
     }
 
-    public String getID() {
+    public String getId() {
         return id;
     }
 

@@ -1,3 +1,6 @@
+import controller.Management;
+import models.*;
+
 public class Test {
     public static void main(String[] args) {
         //============= 1. truong hop hop le (PhysicalProduct & DigitalProduct) =============//
@@ -51,6 +54,25 @@ public class Test {
             System.out.println("Bat duoc Exception khac: " + e.getMessage());
         } finally {
             System.out.println("=== Ket thuc toan bo chuong trinh Test ===");
+        }
+        //============== 4. Test Management: them, xoa, ghi/doc file =============//
+        try {
+            Management mg = new Management();
+            Product sp1 = new PhysicalProduct(
+                    "Sp01", "Dien thoai di dong", "Do dien tu", "30x20x40", "black",
+                    8500000.0, 300, true, 350, 200);
+            Product sp2 = new DigitalProduct(
+                    "Dgt01", "Bai giang Toan", "slides", 350000, true,
+                    0.15, "http://ngoiTruong/toan/bai13");
+
+            mg.addItem(sp1);
+            mg.addItem(sp2);
+            mg.printAll();
+
+            mg.saveToTextFile("test_products.txt");
+            mg.saveToBinaryFile("test_products.dat");
+        } catch (Exception e) {
+            System.out.println("Loi test Management: " + e.getMessage());
         }
     }
 }

@@ -1,3 +1,4 @@
+package models;
 public class DigitalProduct extends Product {
     private double fileSizeMB;
     private String downloadUrl;

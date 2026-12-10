@@ -1,3 +1,4 @@
+package models;
 public class PhysicalProduct extends Product {
     private String dimensions;
     private String size;
