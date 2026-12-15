@@ -19,7 +19,7 @@ public abstract class Product implements IAction, Serializable {
         this.name = name;
         this.category = category;
         setPrice(price); // tránh bị lỗi khi khởi tạo trực tiếp
-        this.isAvailable = isAvailable;
+       setIsAvailable(isAvailable);
     }
 
     public String getId() {

@@ -8,6 +8,7 @@ public interface IManagement<T> {
     boolean removeById(String id);
     T findById(String id);
     void printAll();
+    
     void saveToBinaryFile(String filePath);
     List<T> loadFromBinaryFile(String filePath);
     void saveToTextFile(String filePath);
