@@ -27,13 +27,15 @@ public class Management implements IManagement<Product> {
 
     @Override
     public void addItem(Product item) {
-        if (item == null) return;
+        if (item == null) {
+            throw new IllegalArgumentException("San pham khong duoc null.");
+        }
         if (findById(item.getId()) != null) {
-            System.out.println("ID da ton tai: " + item.getId());
-            return;
+            throw new IllegalArgumentException("ID da ton tai: " + item.getId());
         }
         products.add(item);
     }
+
 
     @Override
     public boolean updateItem(Product item) {

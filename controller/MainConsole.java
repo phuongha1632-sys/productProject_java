@@ -23,8 +23,12 @@ public class MainConsole {
                     createNewListFromConsole();
                     break;
                 case 2:
-                    manager.addItem(inputOneProduct());
-                    break;
+                    try {
+                       manager.addItem(inputOneProduct());
+                    } catch (IllegalArgumentException e) {
+                    System.out.println("Loi: " + e.getMessage());
+                   }
+                 break;
                 case 3:
                     manager.printAll();
                     break;
